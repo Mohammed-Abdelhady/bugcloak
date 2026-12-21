@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <link rel="icon" href="/logo.svg" /><title>
+    Where did the time go? · Bugcloak</title
+  ><link rel="stylesheet" href="/lab.css" />
+  <style>
+    button {
+      margin: 5px 0;
+    }
+    pre {
+      white-space: pre-wrap;
+      font-size: 16px;
+    }
+  </style>
+  <header>
+    <img src="logo.svg" alt="Bugcloak" /><b
+      >DEEP DIVES &nbsp; / &nbsp; LABS 03 + 04</b
+    >
+  </header>
+  <main>
+    <p class="tag">PERFORMANCE &amp; NETWORK</p>
+    <h1>Where did the time go?</h1>
+    <p class="lead">
+      Record one run at a time in Chrome. Compare the same output under two
+      implementations.
+    </p>
+    <div class="grid">
+      <section>
+        <h2>03 &nbsp; Equal-height cards</h2>
+        <button id="thrash">Equal heights · measure inside the loop</button
+        ><button id="batch">Equal heights · reset, measure, then set</button>
+        <p id="summary">400 cards · no API calls</p>
+        <div id="cards"></div>
+      </section>
+      <section>
+        <h2>04 &nbsp; The late dashboard</h2>
+        <button id="serial">Load panels · sequential</button
+        ><button id="parallel">Load panels · concurrent</button>
+        <p id="panels">Three independent local endpoints</p>
+        <pre id="waterfall"></pre>
+      </section>
+    </div>
+    <footer>
+      <a href="/">← Chat lab</a
+      ><span>Local lab · synthetic delays · times in ms</span>
+    </footer>
+  </main>
+  <script type="module" src="/measure.js"></script>
+</html>

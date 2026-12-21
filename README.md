@@ -1,0 +1,22 @@
+# Bugcloak
+
+Code from the **Bugcloak** YouTube channel: the mystery of how software really works inside.
+
+Every episode that has code gets its own folder. Each folder has a README with the exact commands to run it.
+
+| Episode | Folder |
+| --- | --- |
+| Deep Dive 01 · Advanced Frontend Debugging | [`deep-dive-01-advanced-frontend-debugging`](deep-dive-01-advanced-frontend-debugging) |
+
+## Run an episode
+
+```sh
+git clone https://github.com/Mohammed-Abdelhady/bugcloak.git
+cd bugcloak/<episode-folder>
+```
+
+Then follow the README inside that folder.
+
+## License
+
+Code is MIT (see [LICENSE](LICENSE)). Fonts keep their own license (see the `OFL-*.txt` files next to them).

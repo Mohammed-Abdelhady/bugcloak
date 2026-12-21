@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <link rel="icon" href="/logo.svg" /><title>Out of order · Bugcloak</title
+  ><link rel="stylesheet" href="/lab.css" />
+  <header>
+    <img src="logo.svg" alt="Bugcloak" /><b
+      >DEEP DIVES &nbsp; / &nbsp; LAB 02</b
+    >
+  </header>
+  <main>
+    <p class="tag">POST-FETCH RACE</p>
+    <h1>Close the chat.</h1>
+    <p class="lead">
+      Each response finishes before you open the next chat. You decide when each
+      decrypt step finishes.
+    </p>
+    <nav><a href="/challenge.html">← Back to the challenge</a></nav>
+    <div class="grid">
+      <section>
+        <h2>Inbox</h2>
+        <h3 id="who">No chat open</h3>
+        <output aria-live="polite"></output>
+        <p id="status"></p>
+        <button id="close" style="margin-bottom: 12px">Close chat</button
+        ><button id="start" style="margin-top: 0">Open Mom → Boss → Mom</button>
+      </section>
+      <section>
+        <h2>Decrypt queue</h2>
+        <div id="jobs"></div>
+        <ol id="log"></ol>
+      </section>
+    </div>
+    <footer>
+      <a href="/">← Chat lab</a
+      ><span>Reload to reset · Record Performance to see marks</span>
+    </footer>
+  </main>
+  <script type="module" src="/clear.js"></script>
+</html>

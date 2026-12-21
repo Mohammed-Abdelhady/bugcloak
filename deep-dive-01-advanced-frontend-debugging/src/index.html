@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/logo.svg" />
+    <title>The wrong chat · Bugcloak Labs</title>
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <header>
+      <img src="logo.svg" alt="Bugcloak" /><b
+        >DEEP DIVES &nbsp; / &nbsp; LAB 01</b
+      >
+    </header>
+    <main>
+      <p class="tag">ADVANCED FRONTEND DEBUGGING</p>
+      <h1>Whose messages are these?</h1>
+      <p class="lead">
+        Open <strong>Mom</strong>, then <strong>Boss</strong>. Watch the
+        messages after both requests finish.
+      </p>
+      <nav aria-label="Framework"></nav>
+      <div class="grid">
+        <section>
+          <h2>Inbox</h2>
+          <div id="app"></div>
+          <button id="race">Run the race &nbsp; →</button>
+        </section>
+        <section>
+          <h2>Request log</h2>
+          <ol id="log" aria-live="polite"></ol>
+          <p id="empty">Waiting for input…</p>
+        </section>
+      </div>
+      <footer>
+        <a id="switch"></a
+        ><a href="/measure.html">Performance &amp; Network →</a
+        ><a href="/challenge.html">Advanced challenge →</a>
+      </footer>
+    </main>
+    <script type="module">
+      const params = new URLSearchParams(location.search);
+      const fixed = params.get('mode') === 'fixed';
+      const names = ['Browser', 'React', 'Vue', 'Angular'];
+      const framework =
+        names.find(n => n.toLowerCase() === params.get('app')) || 'Browser';
+      for (const name of names) {
+        const a = document.createElement('a');
+        a.textContent = name;
+        a.href =
+          '?app=' +
+          name.toLowerCase() +
+          '&mode=' +
+          (fixed ? 'fixed' : 'broken');
+        if (name === framework) a.setAttribute('aria-current', 'page');
+        document.querySelector('nav').append(a);
+      }
+      const link = document.querySelector('#switch');
+      link.href =
+        '?app=' +
+        framework.toLowerCase() +
+        '&mode=' +
+        (fixed ? 'broken' : 'fixed');
+      link.textContent = fixed ? '← Back to broken version' : 'Try the fix →';
+      await import('/' + framework.toLowerCase() + '.js');
+    </script>
+  </body>
+</html>
