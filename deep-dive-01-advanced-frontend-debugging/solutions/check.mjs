@@ -20,9 +20,10 @@ try {
     if (process.env.CAPTURE)
       await p.screenshot({ path: process.env.CAPTURE + '/' + name + '.png' });
   };
-  const state = async (text = '', status = 'Idle') => {
+  const state = async (text = '', snapshot = '') => {
     assert.equal(await p.innerText('output'), text);
-    assert.equal(await p.innerText('#status'), status);
+    assert.equal(await p.innerText('#snapshot'), snapshot);
+    assert.equal(await p.innerText('#status'), 'Idle');
   };
   const finish = async id =>
     p
@@ -49,7 +50,7 @@ try {
   await finish(7);
   await finish(-5);
   await finish(6);
-  await state(MOM3 + '\n· snapshot #7');
+  await state(MOM3, 'snapshot #7');
   await shot('clearfresh');
   await p.goto(url);
   await p.click('#start');
@@ -60,7 +61,7 @@ try {
   await finish(7);
   for (const id of [-3, 2, 1, 5, 6]) {
     await finish(id);
-    await state(MOM3 + '\n· snapshot #7');
+    await state(MOM3, 'snapshot #7');
   }
   await p.goto(url);
   let release;

@@ -40,18 +40,29 @@ export async function openChat(chat, signal) {
     log(id, 'received', chat);
     return { id, ...data };
   } catch (error) {
-    log(id, error.name === 'AbortError' ? 'cancelled' : 'failed', chat);
+    log(id, error.name === 'AbortError' ? 'canceled' : 'failed', chat);
     if (error.name === 'AbortError') return null;
     return { id, chat, error: true };
   }
 }
 
 export function result(data) {
+  // lab.css colors the bubbles by sender. Wait until the caller has written the text.
+  queueMicrotask(() => (host.dataset.from = data.chat));
   log(data.id, 'render', data.chat);
   return data.error
     ? 'Request failed'
     : data.messages.join('\n') || 'No messages';
 }
+
+// Highlight the open chat, the same way in every framework.
+host.addEventListener('click', event => {
+  const picked = event.target.closest('[data-chat]');
+  if (!picked) return;
+  for (const button of host.querySelectorAll('[data-chat]'))
+    button.removeAttribute('aria-current');
+  if (picked.dataset.chat) picked.setAttribute('aria-current', 'true');
+});
 
 const button = document.querySelector('#race');
 button.onclick = async () => {

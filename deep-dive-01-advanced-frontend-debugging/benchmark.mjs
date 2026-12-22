@@ -54,7 +54,8 @@ try {
       if (round) samples[mode].push(sample);
     }
   }
-  const median = values => values.slice().sort((a, b) => a - b)[2];
+  const median = values =>
+    Number(values.toSorted((a, b) => a - b)[2].toFixed(1));
   const summary = Object.fromEntries(
     Object.entries(samples).map(([k, v]) => [
       k,

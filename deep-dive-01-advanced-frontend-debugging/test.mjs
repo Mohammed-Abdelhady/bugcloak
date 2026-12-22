@@ -73,7 +73,8 @@ try {
   await start('chat');
   await settle(3);
   await settle(1);
-  assert.equal(await page.innerText('output'), MOM + '\n· snapshot #1');
+  assert.equal(await page.innerText('output'), MOM);
+  assert.equal(await page.innerText('#snapshot'), 'snapshot #1');
   await start('partial');
   await settle(1);
   assert.equal(await page.innerText('#status'), 'Idle');
@@ -91,11 +92,7 @@ try {
         const label = order + ' mask ' + mask + ' after ' + id;
         assert.equal(
           await page.innerText('output'),
-          done
-            ? mask & 4
-              ? 'Decrypt failed #3'
-              : MOM3 + '\n· snapshot #3'
-            : '',
+          done ? (mask & 4 ? 'Decrypt failed #3' : MOM3) : '',
           label,
         );
         assert.equal(

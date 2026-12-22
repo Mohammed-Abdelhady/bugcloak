@@ -46,13 +46,15 @@ async function dashboard(mode) {
     if (!response.ok) throw Error('HTTP ' + response.status);
     return (await response.json()).value;
   }
+  const slots = document.querySelectorAll('#panels b');
+  slots.forEach(slot => (slot.textContent = '…'));
   const start = performance.mark('panels-start').startTime;
   const panels = [];
   if (mode === 'serial') {
     for (const url of urls) panels.push(await read(url));
   } else panels.push(...(await Promise.all(urls.map(read))));
   const ms = performance.measure(mode, 'panels-start').duration;
-  el('panels').textContent = panels.join(' · ');
+  slots.forEach((slot, i) => (slot.textContent = panels[i]));
   await new Promise(resolve => setTimeout(resolve, 0));
   const resources = performance
     .getEntriesByType('resource')
@@ -72,7 +74,7 @@ async function dashboard(mode) {
   });
   el('waterfall').textContent =
     `Data ready in ${ms.toFixed(1)} ms\n\n` +
-    'Endpoint     Start   Wait   Read\n' +
+    'Endpoint     Start  Wait   Read\n' +
     rows.join('\n');
   return { mode, ms, panels, resources };
 }

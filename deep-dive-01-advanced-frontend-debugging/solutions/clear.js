@@ -3,6 +3,7 @@
 const who = document.querySelector('#who');
 const output = document.querySelector('output');
 const status = document.querySelector('#status');
+const snapshot = document.querySelector('#snapshot');
 const jobs = document.querySelector('#jobs');
 const session = Math.random().toString(36).slice(2);
 const names = { mom: 'Mom', boss: 'Boss' };
@@ -24,6 +25,7 @@ function decrypt(id, messages) {
       button.textContent = action + ' #' + id;
       button.onclick = () => {
         row.remove();
+        performance.measure('decrypt #' + id, 'chat ' + id + ' body read');
         action === 'Decrypt'
           ? resolve(messages.join('\n'))
           : reject(Error('Decrypt failed'));
@@ -39,12 +41,14 @@ async function complete(id, messages) {
   try {
     const value = await decrypt(id, messages);
     if (owns()) {
-      output.textContent = value + '\n· snapshot #' + id;
+      output.textContent = value;
+      snapshot.textContent = 'snapshot #' + id;
       mark(id, 'messages written');
     } else mark(id, 'messages ignored');
   } catch (error) {
     if (owns()) {
       output.textContent = error.message + ' #' + id;
+      snapshot.textContent = '';
       mark(id, 'error written');
     } else mark(id, 'error ignored');
   } finally {
@@ -64,6 +68,7 @@ close.onclick = () => {
   who.dataset.chat = '';
   who.textContent = 'No chat open';
   output.textContent = '';
+  snapshot.textContent = '';
   status.textContent = 'Idle';
   start.disabled = false;
   mark(latest, 'closed');

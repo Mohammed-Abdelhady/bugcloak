@@ -13,7 +13,10 @@
     }
     pre {
       white-space: pre-wrap;
-      font-size: 16px;
+      font:
+        16px ui-monospace,
+        Menlo,
+        monospace;
     }
   </style>
   <header>
@@ -40,7 +43,11 @@
         <h2>04 &nbsp; The late dashboard</h2>
         <button id="serial">Load panels · sequential</button
         ><button id="parallel">Load panels · concurrent</button>
-        <p id="panels">Three independent local endpoints</p>
+        <div id="panels">
+          <div><span>Account</span><b>–</b></div>
+          <div><span>Orders</span><b>–</b></div>
+          <div><span>Credits</span><b>–</b></div>
+        </div>
         <pre id="waterfall"></pre>
       </section>
     </div>

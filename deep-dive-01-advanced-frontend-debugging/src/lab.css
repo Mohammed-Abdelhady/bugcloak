@@ -38,12 +38,15 @@ img {
 }
 .tag {
   color: #ff8a3d;
-  font: bold 15px monospace;
+  font:
+    bold 15px ui-monospace,
+    Menlo,
+    monospace;
   letter-spacing: 2px;
-  margin: 42px 0 12px;
+  margin: 30px 0 10px;
 }
 h1 {
-  font-size: clamp(38px, 6vw, 78px);
+  font-size: clamp(38px, 5.2vw, 68px);
   letter-spacing: -0.06em;
   line-height: 1;
   margin: 0;
@@ -111,17 +114,13 @@ button {
 button:disabled {
   opacity: 0.7;
 }
-output {
-  display: block;
-  margin: 18px 0;
-  min-height: 96px;
-  font-weight: 600;
-  line-height: 1.55;
-}
 ol {
   padding: 0;
   list-style: none;
-  font: clamp(14px, 1.4vw, 19px) monospace;
+  font:
+    clamp(14px, 1.3vw, 17px) ui-monospace,
+    Menlo,
+    monospace;
 }
 li {
   padding: 10px 0;
@@ -160,31 +159,143 @@ footer a {
     font-size: 11px;
   }
 }
+/* ---- Inbox ---- */
 .contacts {
   display: flex;
   gap: 8px;
-  margin: 0 0 6px;
+  margin: 0 0 14px;
   flex-wrap: wrap;
 }
 .contacts button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   width: auto;
   margin: 0;
-  padding: 9px 16px;
+  padding: 6px 16px 6px 6px;
   background: white;
   color: #0e0f26;
   border: 2px solid #0e0f26;
+  border-radius: 99px;
+}
+.contacts button[data-chat=''] {
+  padding-left: 16px;
+}
+.contacts button[aria-current] {
+  background: #0e0f26;
+  color: #fff1cc;
+}
+/* Avatars: one color per person, reused for that person's bubbles. */
+.contacts button:not([data-chat=''])::before,
+#who::before {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: bold;
+}
+[data-chat='mom']::before,
+#app:has([data-chat='mom'][aria-current]) #who::before {
+  content: 'M';
+  background: #ff8a3d;
+  color: #0e0f26;
+}
+[data-chat='boss']::before,
+#app:has([data-chat='boss'][aria-current]) #who::before {
+  content: 'B';
+  background: #2121d8;
+  color: white;
+}
+[data-chat='alex']::before,
+#app:has([data-chat='alex'][aria-current]) #who::before {
+  content: 'A';
+  background: #454460;
+  color: white;
 }
 #who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
   font-size: 22px;
-  margin: 16px 0 0;
-  padding-bottom: 10px;
+  margin: 0;
+  padding-bottom: 12px;
   border-bottom: 2px solid #0e0f26;
 }
-output {
-  white-space: pre-line;
+#app {
+  position: relative;
+  min-height: 236px;
+  padding-bottom: 38px;
 }
+/* The messages stay one plain text node. Each line of it is drawn as its own bubble. */
+output {
+  position: relative;
+  top: 18px;
+  left: 0;
+  white-space: pre-line;
+  font-weight: 600;
+  line-height: 2.75;
+  padding: 9px 16px;
+  border-radius: 4px 18px 18px 18px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: white;
+}
+[data-from='mom'] output,
+[data-chat='mom'] ~ output {
+  background: #ffc49b;
+}
+[data-from='boss'] output {
+  background: #cfd2ff;
+}
+output:empty {
+  background: none;
+  font-weight: normal;
+  color: #6d6a80;
+}
+output:empty::before {
+  content: 'No messages yet';
+}
+#snapshot {
+  position: absolute;
+  top: 4px;
+  right: 0;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: #0e0f26;
+  color: #fff1cc;
+  font:
+    bold 15px ui-monospace,
+    Menlo,
+    monospace;
+}
+#snapshot:empty {
+  display: none;
+}
+/* No snapshot, but there is text: the decrypt error. */
+#snapshot:empty ~ output:not(:empty) {
+  background: #0e0f26;
+  color: #fff1cc;
+}
+/* Keep the buttons in view while the decrypt log grows. */
+section:has(#status) {
+  align-self: start;
+}
+#status {
+  min-height: 20px;
+  margin: 0 0 14px;
+  font:
+    bold 16px ui-monospace,
+    Menlo,
+    monospace;
+}
+
+/* ---- Equal-height cards. Colors only: text, padding and width decide the heights we measure. ---- */
 #cards {
-  height: 180px;
+  height: 200px;
   overflow: auto;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -192,13 +303,36 @@ output {
   align-items: start;
 }
 #cards div {
-  background: #2121d8;
-  color: white;
+  background: white;
+  color: #0e0f26;
   padding: 6px 8px;
   border-radius: 6px;
   font-size: 13px;
   line-height: 1.3;
+  box-shadow: inset 0 -3px #2121d8;
 }
-#cards:empty {
-  display: none;
+#cards div:nth-child(3n + 2) {
+  box-shadow: inset 0 -3px #ff8a3d;
+}
+
+/* ---- Dashboard panels ---- */
+#panels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 14px 0;
+}
+#panels div {
+  background: #fff1cc;
+  color: #0e0f26;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+#panels span {
+  display: block;
+  font-size: 14px;
+}
+#panels b {
+  font-size: 22px;
+  white-space: nowrap;
 }

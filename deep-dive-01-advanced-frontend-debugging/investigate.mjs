@@ -64,8 +64,13 @@ try {
       performance.getEntriesByType('mark').map(m => m.name),
     );
     const result = await page.innerText('output');
+    const snapshot = await page.innerText('#snapshot');
     console.log(
-      JSON.stringify({ pause, responses, marks, writes, result }, null, 2),
+      JSON.stringify(
+        { pause, responses, marks, writes, result, snapshot },
+        null,
+        2,
+      ),
     );
     assert.deepEqual(responses, [
       ['mom', 200],
@@ -76,7 +81,7 @@ try {
       marks.filter(x => x.endsWith('messages written')),
       ['chat 3 messages written', 'chat 1 messages written'],
     );
-    assert.match(result, /snapshot #1/);
+    assert.equal(snapshot, 'snapshot #1');
     if (pause)
       assert.ok(
         writes.filter(w => w.reason === 'DOM' && w.script === '/challenge.js')
