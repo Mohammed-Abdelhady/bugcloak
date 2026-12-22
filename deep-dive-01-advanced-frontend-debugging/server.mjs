@@ -52,7 +52,7 @@ export function labServer() {
       }
       return setTimeout(() => {
         res.writeHead(200, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ chat, messages }));
+        res.end(JSON.stringify({ chat, messages }, null, 2));
       }, delay);
     }
     const file = pathname === '/' ? 'index.html' : pathname.slice(1);

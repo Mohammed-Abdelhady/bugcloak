@@ -28,7 +28,7 @@ nav {
   flex-wrap: wrap;
 }
 header {
-  padding: 24px 0;
+  padding: 18px 0;
   border-bottom: 1px solid #454460;
   font-size: 14px;
   letter-spacing: 2px;
@@ -43,7 +43,7 @@ img {
     Menlo,
     monospace;
   letter-spacing: 2px;
-  margin: 30px 0 10px;
+  margin: 20px 0 8px;
 }
 h1 {
   font-size: clamp(38px, 5.2vw, 68px);
@@ -60,7 +60,7 @@ footer {
 }
 nav {
   justify-content: flex-start;
-  margin: 30px 0 18px;
+  margin: 18px 0 14px;
 }
 a {
   color: inherit;
@@ -83,7 +83,7 @@ nav a[aria-current] {
 section {
   background: #1b1c39;
   border-radius: 20px;
-  padding: 26px 30px;
+  padding: 20px 30px;
   border: 1px solid #424368;
   min-width: 0;
 }
@@ -245,10 +245,37 @@ output {
 }
 [data-from='mom'] output,
 [data-chat='mom'] ~ output {
-  background: #ffc49b;
+  background: #ffb380;
 }
 [data-from='boss'] output {
   background: #cfd2ff;
+}
+/* The sender's avatar next to the bubbles. */
+output:not(:empty) {
+  left: 42px;
+}
+output:not(:empty)::before {
+  position: absolute;
+  top: 8px;
+  left: -42px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 16px;
+  line-height: 1;
+}
+[data-from='mom'] output:not(:empty)::before,
+[data-chat='mom'] ~ output:not(:empty)::before {
+  content: 'M';
+  background: #ff8a3d;
+  color: #0e0f26;
+}
+[data-from='boss'] output:not(:empty)::before {
+  content: 'B';
+  background: #2121d8;
+  color: white;
 }
 output:empty {
   background: none;
@@ -277,8 +304,16 @@ output:empty::before {
 }
 /* No snapshot, but there is text: the decrypt error. */
 #snapshot:empty ~ output:not(:empty) {
+  left: 0;
   background: #0e0f26;
   color: #fff1cc;
+}
+#snapshot:empty ~ output:not(:empty)::before {
+  content: none;
+}
+/* The decrypt log keeps every line, and shows the newest ones. */
+#jobs ~ #log li:nth-child(n + 6) {
+  display: none;
 }
 /* Keep the buttons in view while the decrypt log grows. */
 section:has(#status) {
@@ -295,7 +330,7 @@ section:has(#status) {
 
 /* ---- Equal-height cards. Colors only: text, padding and width decide the heights we measure. ---- */
 #cards {
-  height: 200px;
+  height: 232px;
   overflow: auto;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
