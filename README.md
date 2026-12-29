@@ -7,6 +7,7 @@ Every episode that has code gets its own folder. Each folder has a README with t
 | Episode | Folder |
 | --- | --- |
 | Deep Dive 01 · Advanced Frontend Debugging | [`deep-dive-01-advanced-frontend-debugging`](deep-dive-01-advanced-frontend-debugging) |
+| Under the Hood · The locked box | [`locked-box`](locked-box) |
 
 ## Run an episode
 
