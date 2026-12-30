@@ -1,0 +1,5 @@
+# Your drawing: one row for every line, from:to
+# Start with "buyer". Call the place where the sold seat is written down "database".
+buyer:page
+page:shop
+shop:email
