@@ -10,6 +10,7 @@ Every episode that has code gets its own folder. Each folder has a README with t
 | Under the Hood · The locked box | [`locked-box`](locked-box) |
 | System Design 00 · The last seat | [`system-design-00-last-seat`](system-design-00-last-seat) |
 | System Design 01 · The first drawing | [`system-design-01-first-drawing`](system-design-01-first-drawing) |
+| System Design 02 · Paid and forgotten | [`system-design-02-paid-and-forgotten`](system-design-02-paid-and-forgotten) |
 
 ## Run an episode
 
